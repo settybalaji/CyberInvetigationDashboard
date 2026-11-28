@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}CyberWatch Dashboard{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body><div class="layout"><aside class="sidebar"><div class="brand"><b>◈ CYBER<span>WATCH</span></b><small>INVESTIGATION CENTER</small></div>
+<nav><a href="{{ url_for('index') }}">▦ &nbsp; Overview</a><a href="{{ url_for('history') }}">◷ &nbsp; Investigation history</a></nav>
+<div class="side-note">● LOCAL ANALYSIS MODE<small>No external scans are performed</small></div></aside>
+<main class="main"><header><div><small>SECURITY OPERATIONS / WORKSPACE</small><h1>{% block heading %}Investigation overview{% endblock %}</h1></div><span class="status">● SYSTEM READY</span></header>
+{% with msgs=get_flashed_messages() %}{% if msgs %}<div class="flash">{{ msgs[0] }}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}<footer>CYBERWATCH · Educational project · Heuristic results are not a security verdict</footer></main></div></body></html>
